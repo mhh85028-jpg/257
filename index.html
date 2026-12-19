@@ -1,0 +1,568 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>تذكرة المواعيد الصحية</title>
+<meta name="claude:search" content="قصة مصورة تتحرك مع التمرير، مرسومة بالحبر على ورق قديم بلون واحد مميز، تنتهي باستبيان قصير للطالبات عن مواعيد المستشفى والعمليات. الكلمات تُكتب كأنها على آلة كاتبة، والكاميرا تقترب من اللوحات حتى تفيض الصفحة بالأحمر وتظهر تذكرة التعبئة. صفحة عربية من اليمين لليسار تعمل على الجوال.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: sticky comic stage (3 panels, scroll-driven camera) that floods red into a cream survey ticket on a red page. Single look: ink on old paper, one ochre spot, one red. */
+:root{
+  --paper:#efe8da; --ink:#0b0a09; --ochre:#a07b41; --red:#711a11; --cream:#f6ecd6;
+  --ok:#2f6b4f; --err:#a3201a; --mut:#5d5547;
+  --serif:'Amiri','Iowan Old Style',Georgia,serif;
+  --sans:'Tajawal',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:hidden;font-size:17px;line-height:1.7}
+
+/* ---------- comic stage ---------- */
+.track{position:relative;width:100%}
+.stage{position:sticky;top:0;width:100%;height:100vh;height:100svh;overflow:hidden;perspective:1400px;background:var(--paper);direction:ltr}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(60,40,10,.07) 1px,transparent 1px);background-size:3px 3px;z-index:3}
+.nav{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 var(--g,16px);z-index:60}
+.ch{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--ui,var(--ink));transition:color .4s;direction:rtl}
+.cta{display:inline-flex;align-items:center;height:40px;padding:0 16px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);font:700 15px var(--sans);border-radius:2px;box-shadow:3px 3px 0 rgba(11,10,9,.25);cursor:pointer;direction:rtl}
+.cta:focus-visible,.btn:focus-visible,.cp:focus-visible,summary:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+.panel{position:absolute;left:0;top:0;transform-origin:50% 0}
+.frame{position:absolute;inset:0;overflow:hidden;background:var(--ink);border:2.5px solid var(--ink);box-shadow:0 18px 40px -24px rgba(40,25,5,.45)}
+.cam{position:absolute;left:0;top:0}
+.isc-img{position:absolute;display:block;max-width:none;left:0;top:0;pointer-events:none;user-select:none}
+.inset{position:absolute;left:0;top:0;overflow:hidden;background:var(--paper);border:2.5px solid var(--ink);box-shadow:6px 6px 0 rgba(11,10,9,.18);z-index:4}
+.inset svg{display:block;width:100%;height:100%}
+.cap{position:absolute;left:0;top:0;z-index:6;display:grid;margin:0;padding:9px 13px 10px;background:var(--cream);border:1.5px solid var(--ink);color:var(--ink);font-family:var(--serif);font-weight:700;font-size:var(--capfs,15px);line-height:1.55;box-shadow:3px 3px 0 rgba(11,10,9,.15);direction:rtl;text-align:right}
+.cap>span{grid-area:1/1}
+.cap .ghost{visibility:hidden}
+.caret{display:inline-block;width:.5em;height:1em;margin-right:2px;vertical-align:-.12em;background:var(--ink);animation:bl .9s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.title{position:absolute;left:0;top:0;z-index:5;margin:0;font-family:var(--serif);font-weight:700;line-height:1.05;color:var(--cream);white-space:nowrap;direction:rtl}
+.disc{position:absolute;left:0;top:0;border-radius:50%;background:var(--red);z-index:40;pointer-events:none;overflow:hidden;visibility:hidden}
+.disc svg{position:absolute;inset:0;width:100%;height:100%}
+.outro{position:absolute;left:0;right:0;z-index:50;margin:0;padding:0 var(--g,16px);text-align:center;color:var(--cream);direction:rtl}
+.outro-t{display:block;font-family:var(--serif);font-weight:700;line-height:1.15}
+.outro-s{display:block;margin-top:16px;font-size:16px;opacity:.85}
+.hint{position:absolute;left:50%;bottom:14px;z-index:30;transform:translateX(-50%);font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink);opacity:0;direction:rtl}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+
+/* ---------- survey ---------- */
+.formsec{background:var(--red);color:var(--cream);padding-block:8px 36px;position:relative;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.formsec::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(0,0,0,.18) 1px,transparent 1px);background-size:3px 3px}
+.col{position:relative;max-width:560px;margin:0 auto}
+.ticket{background:var(--cream);color:var(--ink);border:2.5px solid var(--ink);box-shadow:7px 7px 0 rgba(11,10,9,.45);border-radius:3px;overflow:hidden}
+.thead{background:var(--ink);color:var(--cream);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.thead h2{margin:0;font-family:var(--serif);font-size:28px;line-height:1.2}
+.thead small{display:block;font-size:14px;opacity:.8;font-weight:500}
+.seal{width:46px;height:46px;border-radius:50%;background:var(--red);display:grid;place-items:center;flex:none;border:2px solid var(--cream)}
+.seal svg{width:26px;height:26px;fill:var(--cream)}
+.tbody{padding:6px 18px 18px}
+.perf{border-top:3px dashed var(--ink);margin:0 18px;opacity:.55}
+.why{margin:12px 0 0;padding:10px 12px;border:1.5px solid var(--ink);background:var(--paper);font-size:15px;font-weight:500}
+.why b{font-family:var(--serif);font-size:18px}
+.steplab{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:21px;margin:16px 0 2px;color:var(--red)}
+.steplab::after{content:"";flex:1;border-top:2px solid var(--ink);opacity:.3}
+label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+label em{font-style:normal;font-weight:500;color:var(--mut);font-size:13px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:2px;padding:10px 12px;min-height:50px;outline:none;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:18px 52%,24px 52%;background-size:6px 6px;background-repeat:no-repeat;padding-inline-start:38px}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{box-shadow:3px 3px 0 var(--ochre);border-color:var(--ink);background:#fff9ec}
+input::placeholder,textarea::placeholder{color:#8d836f}
+.bad{border-color:var(--err)!important;background:#fbe9e4}
+.err{color:var(--err);font-size:14px;font-weight:700;margin:3px 2px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two>*{min-width:0}
+.ltr{direction:ltr;text-align:right}
+.q{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.45;margin:6px 0 8px}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.yn input{position:absolute;opacity:0;pointer-events:none}
+.yn label{margin:0;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2.5px solid var(--ink);background:var(--paper);border-radius:2px;cursor:pointer;font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.2;box-shadow:3px 3px 0 rgba(11,10,9,.25);transition:transform .15s,box-shadow .15s}
+.yn label small{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--mut)}
+.yn input:checked+label{background:var(--ink);color:var(--cream);transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(11,10,9,.25)}
+.yn input:checked+label.y{background:var(--red)}
+.yn input:checked+label small{color:var(--cream);opacity:.85}
+.yn input:focus-visible+label{outline:3px solid var(--ochre);outline-offset:3px}
+#more{margin-top:12px;padding:2px 14px 14px;border:2px dashed var(--ink);background:var(--paper)}
+.warn{margin:12px 0 0;padding:10px 12px;background:#e9d8ac;border:1.5px solid var(--ink);font-weight:700;font-size:15px}
+.stub{padding:14px 18px 20px}
+.stubrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.stubrow .t{font-weight:700}.stubrow .t span{display:block;font-weight:500;font-size:14px;color:var(--mut)}
+.num257{font-family:var(--serif);font-weight:700;font-size:40px;color:var(--red);line-height:1;text-align:center}
+.num257 small{display:block;font:500 12px var(--sans);color:var(--mut)}
+.btn{width:100%;min-height:56px;border:2px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--cream);font:800 19px var(--sans);cursor:pointer;box-shadow:4px 4px 0 var(--ochre);transition:transform .15s,box-shadow .15s;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ochre)}
+.btn.wa{background:var(--ok)}
+.cp{width:100%;min-height:48px;margin-top:12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:700 16px var(--sans);border-radius:2px;cursor:pointer}
+.done{text-align:center;padding:20px 18px}
+.done .ok{width:76px;height:76px;margin:0 auto 6px;border-radius:50%;background:var(--ok);display:grid;place-items:center;border:2.5px solid var(--ink)}
+.done .ok svg{width:42px;height:42px;stroke:var(--cream);fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.done h2{margin:6px 0 2px;font-family:var(--serif);font-size:30px}
+.done p{margin:0;color:var(--mut);font-weight:500}
+.msg{margin:14px 0 0;padding:12px 14px;text-align:start;white-space:pre-wrap;word-break:break-word;background:var(--paper);border:2px dashed var(--ink);font-size:15px;font-weight:500;user-select:all;-webkit-user-select:all}
+.num{display:inline-block;direction:ltr;font-weight:800;user-select:all;-webkit-user-select:all}
+.again{background:none;border:0;color:var(--red);font:700 16px var(--sans);margin:10px 0 0;cursor:pointer;text-decoration:underline;min-height:44px}
+.foot{position:relative;max-width:560px;margin:22px auto 0;text-align:center;font-weight:500;font-size:15px}
+.who{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{border:1.5px solid var(--cream);padding:3px 14px;border-radius:2px}
+details{margin-top:14px;text-align:start;background:var(--cream);color:var(--ink);border:2px solid var(--ink);padding:2px 14px;box-shadow:4px 4px 0 rgba(11,10,9,.4)}
+summary{cursor:pointer;font-weight:700;min-height:46px;display:flex;align-items:center}
+details .body{padding-bottom:14px}
+.mini{min-height:44px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stats div{background:var(--paper);border:1.5px solid var(--ink);padding:6px;text-align:center;font-weight:700}
+.stats b{display:block;font-family:var(--serif);font-size:28px;color:var(--red);line-height:1.1}
+.list{margin:0;padding:0;list-style:none;font-weight:500;font-size:15px}
+.list li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--ink)}
+@media (prefers-reduced-motion:reduce){.caret{animation:none}.cta,.btn,.yn label{transition:none}}
+</style>
+
+<!-- shared drawing: the schoolgirl, feet at origin, facing right, about 360 tall -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="girl" stroke="#0b0a09" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="0" cy="6" rx="86" ry="12" fill="#0b0a09" stroke="none" opacity=".28"/>
+  <path d="M-16 -128 L-34 -4" stroke-width="18" fill="none"/><path d="M16 -128 L40 -10" stroke-width="18" fill="none"/>
+  <path d="M-16 -128 L-34 -4" stroke="#efe8da" stroke-width="7" fill="none"/><path d="M16 -128 L40 -10" stroke="#efe8da" stroke-width="7" fill="none"/>
+  <ellipse cx="-42" cy="0" rx="26" ry="11" fill="#0b0a09"/><ellipse cx="50" cy="-6" rx="26" ry="11" fill="#0b0a09"/>
+  <rect x="-100" y="-250" width="52" height="112" rx="16" fill="#0b0a09" stroke-width="5"/>
+  <rect x="-92" y="-182" width="36" height="34" rx="8" fill="#a07b41" stroke-width="4"/>
+  <path d="M-58 -252 L58 -252 L78 -122 L-78 -122 Z" fill="#a07b41" stroke-width="7"/>
+  <path d="M-30 -252 L0 -226 L30 -252" fill="#efe8da" stroke-width="5"/>
+  <path d="M52 -240 Q82 -196 82 -164" fill="none" stroke-width="20"/><path d="M52 -240 Q82 -196 82 -164" fill="none" stroke="#efe8da" stroke-width="8"/>
+  <circle cx="-8" cy="-300" r="52" fill="#0b0a09" stroke-width="5"/>
+  <ellipse cx="-62" cy="-286" rx="16" ry="30" fill="#0b0a09" stroke-width="5"/>
+  <circle cx="8" cy="-292" r="42" fill="#efe8da" stroke-width="6"/>
+  <path d="M-36 -300 Q-8 -352 34 -318 Q4 -324 -36 -300Z" fill="#0b0a09" stroke-width="4"/>
+  <circle cx="24" cy="-292" r="5" fill="#0b0a09" stroke="none"/>
+  <path d="M14 -272 Q28 -262 38 -274" fill="none" stroke-width="4"/>
+  <circle cx="-44" cy="-322" r="10" fill="#a07b41" stroke-width="4"/>
+</g></defs></svg>
+
+<div class="track" id="track">
+ <div class="stage" id="stage">
+  <div class="grain"></div>
+
+  <!-- Panel I: the walk -->
+  <div class="panel" id="pA" role="img" aria-label="لوحة أولى: طالبة بحقيبتها تمشي على أرض واسعة تحت سماء سوداء">
+   <div class="frame">
+    <div class="cam" id="aCam">
+     <svg class="isc-img" id="aImg" viewBox="0 0 1536 1024" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+       <pattern id="hA" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><line x1="0" y1="0" x2="0" y2="16" stroke="#0b0a09" stroke-width="3"/></pattern>
+       <clipPath id="gA"><path d="M0 650 Q200 600 430 640 T860 626 T1250 640 T1536 622 V1024 H0Z"/></clipPath>
+      </defs>
+      <rect width="1536" height="1024" fill="#0b0a09"/>
+      <g fill="#a07b41"><circle cx="140" cy="120" r="4"/><circle cx="330" cy="260" r="3"/><circle cx="520" cy="90" r="5"/><circle cx="700" cy="330" r="3"/><circle cx="880" cy="140" r="4"/><circle cx="1010" cy="300" r="3"/><circle cx="1330" cy="90" r="5"/><circle cx="1450" cy="360" r="3"/><circle cx="240" cy="430" r="3"/><circle cx="1130" cy="470" r="4"/></g>
+      <circle cx="1210" cy="250" r="96" fill="#a07b41"/><circle cx="1210" cy="250" r="96" fill="none" stroke="#f6ecd6" stroke-width="4" opacity=".6"/>
+      <circle cx="1180" cy="220" r="14" fill="#8a6733"/><circle cx="1250" cy="290" r="10" fill="#8a6733"/>
+      <path d="M0 600 Q180 520 380 590 Q560 520 760 590 Q980 500 1180 590 Q1380 530 1536 580 V700 H0Z" fill="#1d1812"/>
+      <path d="M0 650 Q200 600 430 640 T860 626 T1250 640 T1536 622 V1024 H0Z" fill="#efe8da" stroke="#0b0a09" stroke-width="8"/>
+      <g clip-path="url(#gA)"><rect x="0" y="640" width="1536" height="384" fill="url(#hA)" opacity=".22"/>
+       <g fill="none" stroke="#0b0a09" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M200 660 L240 720 L210 780 L260 860 L240 940"/><path d="M240 720 L310 740"/>
+        <path d="M1080 650 L1040 720 L1090 800 L1050 880 L1110 1000"/><path d="M1090 800 L1160 820"/>
+        <path d="M520 700 L560 760 L520 830"/><path d="M1320 670 L1350 740 L1310 800 L1360 880"/>
+        <path d="M60 760 L120 800 L100 870"/><path d="M820 960 L880 990"/></g></g>
+      <use href="#girl" transform="translate(799 905) scale(1.05)"/>
+     </svg>
+    </div>
+    <h2 class="title" id="title" aria-label="صحتي أولاً"><span id="titleT" style="display:inline-block;opacity:0">صحتي أولاً</span></h2>
+   </div>
+   <div class="inset" id="hand" style="visibility:hidden">
+    <svg viewBox="0 0 200 207" xmlns="http://www.w3.org/2000/svg" aria-label="تقويم من 18 إلى 28 يوليو"><rect width="200" height="207" fill="#efe8da"/>
+     <rect x="14" y="16" width="172" height="176" fill="#f6ecd6" stroke="#0b0a09" stroke-width="5"/>
+     <rect x="14" y="16" width="172" height="46" fill="#711a11" stroke="#0b0a09" stroke-width="5"/>
+     <circle cx="52" cy="14" r="8" fill="#0b0a09"/><circle cx="148" cy="14" r="8" fill="#0b0a09"/>
+     <text x="100" y="98" text-anchor="middle" font-family="Amiri,serif" font-weight="700" font-size="30" fill="#0b0a09">7/18</text>
+     <path d="M70 116 L130 116" stroke="#0b0a09" stroke-width="4"/>
+     <text x="100" y="158" text-anchor="middle" font-family="Amiri,serif" font-weight="700" font-size="30" fill="#a07b41">7/28</text></svg>
+   </div>
+  </div>
+
+  <!-- Panel II: the face, which starts as an inset of panel I -->
+  <div class="panel" id="pB" role="img" aria-label="لوحة ثانية: وجه طالبة ترفع عينيها وتتذكر فكرة" style="visibility:hidden;z-index:8">
+   <div class="frame" style="background:var(--paper)">
+    <div class="cam" id="bCam">
+     <svg class="isc-img" id="bImg" viewBox="0 0 1024 1536" xmlns="http://www.w3.org/2000/svg">
+      <defs><pattern id="dB" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="4" fill="#a07b41"/></pattern></defs>
+      <rect width="1024" height="1536" fill="#efe8da"/><rect width="1024" height="1536" fill="url(#dB)" opacity=".35"/>
+      <g stroke="#a07b41" stroke-width="12" stroke-linecap="round"><path d="M800 40 V0"/><path d="M880 92 L930 50"/><path d="M910 190 H980"/><path d="M720 92 L670 50"/></g>
+      <g stroke="#0b0a09" stroke-width="8" stroke-linejoin="round"><circle cx="800" cy="170" r="64" fill="#a07b41"/><rect x="772" y="232" width="56" height="34" rx="6" fill="#f6ecd6"/><path d="M776 160 Q800 130 824 160" fill="none" stroke="#f6ecd6" stroke-width="7"/></g>
+      <rect x="500" y="840" width="190" height="160" fill="#f6ecd6" stroke="#0b0a09" stroke-width="9"/>
+      <path d="M200 1190 Q590 840 950 1190 V1536 H200Z" fill="#0b0a09"/><path d="M470 920 L590 1060 L720 920" fill="#f6ecd6" stroke="#0b0a09" stroke-width="9" stroke-linejoin="round"/>
+      <ellipse cx="560" cy="520" rx="370" ry="410" fill="#0b0a09"/>
+      <ellipse cx="580" cy="580" rx="290" ry="330" fill="#f6ecd6" stroke="#0b0a09" stroke-width="10"/>
+      <path d="M285 500 Q370 250 600 238 Q820 250 880 500 Q760 372 600 392 Q440 372 285 500Z" fill="#0b0a09"/>
+      <g stroke="#0b0a09" stroke-width="7" stroke-linejoin="round"><path d="M300 330 L380 280 L372 372Z" fill="#a07b41"/><path d="M444 330 L372 280 L380 372Z" fill="#a07b41" transform="translate(-136 0) scale(1) translate(136 0)"/><circle cx="372" cy="326" r="20" fill="#711a11"/></g>
+      <g stroke="#0b0a09" stroke-width="8"><ellipse cx="470" cy="580" rx="62" ry="78" fill="#fffaf0"/><ellipse cx="700" cy="580" rx="62" ry="78" fill="#fffaf0"/></g>
+      <circle cx="494" cy="548" r="36" fill="#0b0a09"/><circle cx="724" cy="548" r="36" fill="#0b0a09"/><circle cx="506" cy="532" r="11" fill="#f6ecd6"/><circle cx="736" cy="532" r="11" fill="#f6ecd6"/>
+      <g fill="none" stroke="#0b0a09" stroke-width="14" stroke-linecap="round"><path d="M396 480 Q470 436 540 468"/><path d="M646 468 Q716 436 784 480"/></g>
+      <path d="M598 650 Q578 690 606 702" fill="none" stroke="#0b0a09" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="404" cy="720" r="40" fill="#a07b41" opacity=".45"/><circle cx="780" cy="720" r="40" fill="#a07b41" opacity=".45"/>
+      <ellipse cx="592" cy="790" rx="34" ry="42" fill="#0b0a09"/><ellipse cx="592" cy="810" rx="20" ry="16" fill="#711a11"/>
+     </svg>
+    </div>
+   </div>
+  </div>
+
+  <!-- Panel III: the steps; moon is its own layer behind the monolith -->
+  <div class="panel" id="pC" role="img" aria-label="لوحة ثالثة: طالبة تصعد درجات نحو باب عليه دائرة حمراء فيها صليب تحت قمر كبير" style="visibility:hidden;z-index:9">
+   <div class="frame">
+    <div class="cam" id="cCam">
+     <svg class="isc-img" id="moon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="48" fill="#a07b41" stroke="#f6ecd6" stroke-width="2"/><circle cx="34" cy="36" r="8" fill="#8a6733"/><circle cx="62" cy="58" r="11" fill="#8a6733"/><circle cx="40" cy="66" r="5" fill="#8a6733"/><circle cx="68" cy="30" r="4" fill="#8a6733"/></svg>
+     <svg class="isc-img" id="cImg" viewBox="0 0 1536 1024" xmlns="http://www.w3.org/2000/svg">
+      <defs><pattern id="hC" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="14" stroke="#0b0a09" stroke-width="3"/></pattern></defs>
+      <g fill="#a07b41"><circle cx="150" cy="110" r="4"/><circle cx="340" cy="250" r="3"/><circle cx="420" cy="60" r="5"/><circle cx="1130" cy="120" r="4"/><circle cx="1310" cy="280" r="3"/><circle cx="1440" cy="90" r="5"/><circle cx="1220" cy="460" r="3"/><circle cx="200" cy="420" r="3"/></g>
+      <rect x="0" y="820" width="1536" height="204" fill="#0b0a09"/>
+      <g stroke="#0b0a09" stroke-width="7" stroke-linejoin="round">
+       <path d="M0 1024 L1536 1024 L1536 960 L0 960Z" fill="#efe8da"/><path d="M0 960 H1536 V1024" fill="none"/><rect x="0" y="960" width="1536" height="64" fill="url(#hC)" opacity=".3" stroke="none"/>
+       <path d="M180 960 H1356 V896 H180Z" fill="#efe8da"/><rect x="180" y="896" width="1176" height="64" fill="url(#hC)" opacity=".3" stroke="none"/>
+       <path d="M300 896 H1236 V836 H300Z" fill="#efe8da"/><rect x="300" y="836" width="936" height="60" fill="url(#hC)" opacity=".3" stroke="none"/>
+       <path d="M410 836 H1126 V784 H410Z" fill="#efe8da"/><rect x="410" y="784" width="716" height="52" fill="url(#hC)" opacity=".3" stroke="none"/>
+       <path d="M510 784 H1026 V740 H510Z" fill="#efe8da"/><rect x="510" y="740" width="516" height="44" fill="url(#hC)" opacity=".3" stroke="none"/>
+       <rect x="640" y="300" width="250" height="440" fill="#0b0a09" stroke="#f6ecd6" stroke-width="5"/>
+       <rect x="660" y="320" width="210" height="400" fill="none" stroke="#a07b41" stroke-width="3"/>
+      </g>
+      <circle cx="765.3" cy="440.8" r="56" fill="#711a11" stroke="#f6ecd6" stroke-width="4"/>
+      <path d="M754 412 H777 V430 H795 V453 H777 V471 H754 V453 H736 V430 H754Z" fill="#f6ecd6"/>
+      <use href="#girl" transform="translate(430 892) scale(.52)"/>
+     </svg>
+    </div>
+   </div>
+   <div class="inset" id="boot" style="visibility:hidden">
+    <svg viewBox="0 0 200 207" xmlns="http://www.w3.org/2000/svg" aria-label="حقيبة إسعاف"><rect width="200" height="207" fill="#efe8da"/>
+     <path d="M70 70 V50 Q70 36 84 36 H116 Q130 36 130 50 V70" fill="none" stroke="#0b0a09" stroke-width="9"/>
+     <rect x="24" y="66" width="152" height="112" rx="14" fill="#711a11" stroke="#0b0a09" stroke-width="6"/>
+     <path d="M90 96 H110 V114 H128 V134 H110 V152 H90 V134 H72 V114 H90Z" fill="#f6ecd6"/></svg>
+   </div>
+  </div>
+
+  <div class="disc" id="disc"><svg viewBox="0 0 100 100" id="discX"><path d="M42 24 H58 V42 H76 V58 H58 V76 H42 V58 H24 V42 H42Z" fill="#f6ecd6"/></svg></div>
+  <p class="outro" id="outro" style="visibility:hidden"><span class="outro-t">جاهزة؟ نبدأ بالتذكرة</span><span class="outro-s">المدرسة الابتدائية 257 · الموجهة الصحية</span></p>
+
+  <nav class="nav" aria-label="القصة">
+   <button class="cta" type="button" id="skip">تخطّي إلى التذكرة</button>
+   <span class="ch" id="chL">الفصل I / III</span>
+  </nav>
+  <span class="hint" id="hint" aria-hidden="true">اسحبي للأسفل لتقرأي القصة</span>
+ </div>
+</div>
+
+<section class="formsec" id="formsec">
+ <div class="col">
+  <div class="ticket" id="ticket">
+   <div class="thead">
+    <h2>تذكرة المواعيد الصحية<small>المدرسة الابتدائية 257 · من الأحد 7/18 إلى الأربعاء 7/28</small></h2>
+    <div class="seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></div>
+   </div>
+
+   <form id="f" novalidate>
+    <div class="tbody">
+     <p class="why"><b>ليش هذا الاستبيان؟</b> عشان تعرف الموجهة الصحية إذا عند الطالبة موعد مستشفى أو عملية خلال هذه الأيام، وتتابعها وتساعدها.</p>
+     <div class="steplab">بيانات الطالبة</div>
+     <label for="stu">اسم الطالبة</label>
+     <input id="stu" autocomplete="off" placeholder="الاسم الثلاثي">
+     <div class="err" data-for="stu"></div>
+     <div class="two">
+      <div><label for="cls">الصف</label>
+       <select id="cls"><option value="">اختاري</option><option>الأول</option><option>الثاني</option><option>الثالث</option><option>الرابع</option><option>الخامس</option><option>السادس</option></select>
+       <div class="err" data-for="cls"></div></div>
+      <div><label for="sec">الفصل</label>
+       <input id="sec" maxlength="4" autocomplete="off" placeholder="مثال: 2">
+       <div class="err" data-for="sec"></div></div>
+     </div>
+     <label for="par">اسم ولي الأمر</label>
+     <input id="par" autocomplete="name" placeholder="الاسم">
+     <div class="err" data-for="par"></div>
+     <label for="tel">رقم الجوال</label>
+     <input id="tel" class="ltr" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx">
+     <div class="err" data-for="tel"></div>
+
+     <div class="steplab">السؤال الصحي</div>
+     <p class="q">هل عند الطالبة موعد مستشفى أو عملية جراحية خلال هذه الفترة؟</p>
+     <div class="yn" role="radiogroup" aria-label="الإجابة">
+      <input type="radio" name="ans" id="ay" value="نعم"><label for="ay" class="y">نعم<small>عندها موعد</small></label>
+      <input type="radio" name="ans" id="an" value="لا"><label for="an" class="n">لا<small>ما عندها</small></label>
+     </div>
+     <div class="err" data-for="ans"></div>
+
+     <div id="more" hidden>
+      <label for="typ">نوع الموعد</label>
+      <select id="typ"><option value="">اختاري</option><option>موعد مستشفى</option><option>عملية جراحية</option><option>موعد مستشفى وعملية جراحية</option></select>
+      <div class="err" data-for="typ"></div>
+      <label for="dt">التاريخ</label>
+      <input id="dt" type="date">
+      <div class="err" data-for="dt"></div>
+      <label for="hos">المستشفى <em>(اختياري)</em></label>
+      <input id="hos" autocomplete="off" placeholder="اسم المستشفى">
+      <label for="nt">ملاحظات <em>(اختياري)</em></label>
+      <textarea id="nt" placeholder="أي شيء تحبين أن نعرفه"></textarea>
+      <p class="warn">📞 في حال كانت الإجابة (نعم)، نرجو التواصل مع الموجهة الصحية لأهمية الموضوع.</p>
+     </div>
+    </div>
+   </form>
+
+   <div class="perf" id="perf"></div>
+   <div class="stub" id="stub">
+    <div class="stubrow">
+     <div class="t">بطاقة صحة الطالبة<span>الأحد 7/18 ← الأربعاء 7/28</span></div>
+     <div class="num257">257<small>مدرستي</small></div>
+    </div>
+    <button class="btn" type="submit" form="f">جهزي الرسالة</button>
+   </div>
+
+   <div class="done" id="doneBox" hidden>
+    <div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2>الرسالة جاهزة</h2>
+    <p>اضغطي زر واتساب ثم أرسلي الرسالة للموجهة.</p>
+    <div class="msg" id="msgOut"></div>
+    <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener" style="margin-top:14px">فتح واتساب وإرسال</a>
+    <button class="cp" type="button" id="copyBtn">نسخ الرسالة</button>
+    <p style="margin-top:12px;font-weight:700;font-size:15px">رقم الموجهة الصحية: <span class="num" id="phoneTxt"></span></p>
+    <p class="warn" id="callNote" hidden>📞 عندك موعد، نرجو التواصل مع الموجهة الصحية على الرقم أعلاه.</p>
+    <button class="again" type="button" id="again">تعبئة تذكرة جديدة</button>
+   </div>
+  </div>
+
+  <div class="foot">
+   <div class="who"><span class="chip">الموجهة الصحية: منيرة السويدان</span><span class="chip">مديرة المدرسة: حصة القحطاني</span></div>
+   <details>
+    <summary>للموجهة: عدّ الإجابات</summary>
+    <div class="body">
+     <div id="gate">
+      <label for="pin">الرمز السري</label>
+      <input id="pin" class="ltr" type="password" inputmode="numeric" autocomplete="off">
+      <button class="cp mini" type="button" id="pinOk">دخول</button>
+      <div class="err" id="pinErr"></div>
+     </div>
+     <div id="tally" hidden>
+      <label for="paste">الصقي رسائل واتساب هنا</label>
+      <textarea id="paste" placeholder="الصقي الرسائل المستلمة"></textarea>
+      <div class="stats"><div><b id="cT">0</b>الطالبات</div><div><b id="cY">0</b>نعم</div><div><b id="cN">0</b>لا</div></div>
+      <ul class="list" id="lst"></ul>
+     </div>
+    </div>
+   </details>
+  </div>
+ </div>
+</section>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var PHONE='966500889398',LOCAL='0500889398',PIN='2030';
+  var clamp=function(v,a,b){a=a==null?0:a;b=b==null?1:b;return Math.min(b,Math.max(a,v))};
+  var span=function(p,a,b){return clamp((p-a)/(b-a))};
+  var easeOut=function(t){return 1-Math.pow(1-t,3)};
+  var easeIO=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+  var lerp=function(a,b,t){return a+(b-a)*t};
+  var damp=function(dt,tau){return 1-Math.exp(-dt/tau)};
+  var B={pullBack:[0,.1],cap:[[0,.05],[.19,.25],[.42,.47],[.47,.53],[.68,.73],[.75,.8]],handIn:[.07,.13],faceIn:[.14,.2],aOut:[.28,.38],faceGrow:[.3,.42],bOut:[.55,.61],cIn:[.6,.68],moonRise:[.61,.74],bootIn:[.71,.77],push:[.8,.93],flood:[.88,.95],outro:[.94,.995]};
+  var CAPS=['الفصل الأول. كل صباح يبدأ بحقيبة وخطوة.','من الأحد 7/18 إلى الأربعاء 7/28، أيام مهمة.','وفجأة جاتني فكرة!','يمكن عندي موعد مستشفى أو عملية، والمدرسة لازم تعرف.','الموجهة الصحية منيرة السويدان تنتظرنا.','ورقة صغيرة، دقيقة وحدة، وكل شي يصير أسهل.'];
+  var WALK={w:1536,h:1024,fx:.52,fy:.72},FACE={w:1024,h:1536,fx:.6,fy:.34},STEPS={w:1536,h:1024,fx:.5,fy:.62};
+  var MOON={x:596/1536,y:19/1024,s:341/1536},DISC={x:765.3/1536,y:440.8/1024,r:56/1536};
+  function cover(iw,ih,fw,fh,z,fx,fy){var s=Math.max(fw/iw,fh/ih)*z,w=iw*s,h=ih*s;return{x:clamp(fw/2-fx*w,fw-w,0),y:clamp(fh/2-fy*h,fh-h,0),w:w,h:h}}
+
+  var track=$('track'),stage=$('stage'),A=$('pA'),Bp=$('pB'),C=$('pC'),disc=$('disc'),outroEl=$('outro'),title=$('title'),titleT=$('titleT'),hand=$('hand'),boot=$('boot'),moon=$('moon'),cImg=$('cImg'),discX=$('discX');
+  var aCam=$('aCam'),aImg=$('aImg'),bCam=$('bCam'),bImg=$('bImg'),cCam=$('cCam');
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* captions */
+  var capEls=[],typed=[];
+  CAPS.forEach(function(t,i){
+    var p=document.createElement('p');p.className='cap';p.style.visibility='hidden';
+    p.innerHTML='<span class="sr"></span><span class="ghost" aria-hidden="true"></span><span aria-hidden="true"><span></span><i class="caret"></i></span>';
+    p.children[0].textContent=t;p.children[1].textContent=t;
+    (i<2?A:i<4?Bp:C).appendChild(p);capEls.push(p);typed.push(p.children[2].children[0]);
+  });
+
+  var W=0,H=0,G=16,portrait=false,wide={x:0,y:0,w:0,h:0},tall={x:0,y:0,w:0,h:0},insetW=0;
+  function layout(){
+    var r=stage.getBoundingClientRect();W=r.width;H=r.height;G=W<640?16:32;portrait=W<H*.9;
+    stage.style.setProperty('--g',G+'px');track.style.height=H*6.5+'px';
+    var top=64,bottom=W<640?44:40,aw=W-G*2,ah=H-top-bottom;
+    var fw=Math.min(aw,ah*1.5),fh=fw/1.5;
+    if(portrait){fw=aw;fh=Math.min(ah,fw*1.3)}
+    wide={x:(W-fw)/2,y:top+(ah-fh)/2,w:fw,h:fh};
+    var tw=Math.min(aw,ah*.72),th=tw/.72;
+    if(portrait){tw=aw;th=Math.min(ah,tw*1.35)}
+    tall={x:(W-tw)/2,y:top+(ah-th)/2,w:tw,h:th};
+    insetW=Math.max(92,Math.min(wide.w*(portrait?.3:.2),230));
+    stage.style.setProperty('--capfs',(W<640?14:W<1100?15:17)+'px');
+    [A,C].forEach(function(P){P.style.width=wide.w+'px';P.style.height=wide.h+'px'});
+    [hand,boot].forEach(function(el){el.style.width=insetW+'px';el.style.height=insetW*1.035+'px'});
+    title.style.fontSize='100px';
+    var tw0=titleT.getBoundingClientRect().width||300;
+    var fs=Math.min(wide.w*(portrait?.8:.5)*100/tw0,wide.h*.26);
+    title.style.fontSize=fs+'px';
+    title.style.transform='translate3d('+(wide.w*.06).toFixed(1)+'px,'+(wide.h*.05).toFixed(1)+'px,0)';
+    outroEl.style.top=H*.36+'px';
+    outroEl.firstChild.style.fontSize=Math.min(W*(portrait?.11:.065),H*.11)+'px';
+    placeCaps();
+  }
+  function capPlace(){
+    var narrowB=W<tall.w+2*280+G*2;
+    return [
+      {p:A,l:null,t:.06,r:.04,b:null,mw:portrait?.6:.36},
+      {p:A,l:portrait?.08:.3,t:null,r:null,b:.06,mw:portrait?.62:.34},
+      narrowB?{p:Bp,l:.05,t:.05,r:null,b:null,mw:.7}:{p:Bp,l:-.04,t:.22,r:null,b:null,mw:.5,outside:'left'},
+      narrowB?{p:Bp,l:null,t:null,r:.05,b:.05,mw:.8}:{p:Bp,l:null,t:null,r:-.04,b:.16,mw:.62,outside:'right'},
+      {p:C,l:.04,t:.06,r:null,b:null,mw:portrait?.55:.28},
+      {p:C,l:.04,t:null,r:null,b:.06,mw:portrait?.55:.3}];
+  }
+  function placeCaps(){
+    var pl=capPlace();
+    capEls.forEach(function(el,i){
+      var c=pl[i];if(!el||!c)return;
+      var pw=c.p===Bp?tall.w:wide.w,ph=c.p===Bp?tall.h:wide.h;
+      var mw=c.outside?Math.min(300,(W-tall.w)/2-G-12):pw*c.mw;
+      el.style.maxWidth=Math.max(150,mw)+'px';el.style.width='max-content';
+      var bw=el.offsetWidth,bh=el.offsetHeight,x,y;
+      if(c.outside==='left')x=-bw-22;else if(c.outside==='right')x=pw+22;
+      else x=c.l!==null?c.l*pw:pw-(c.r||0)*pw-bw;
+      y=c.t!==null?c.t*ph:ph-(c.b||0)*ph-bh;
+      if(i===0&&portrait){var fs=parseFloat(title.style.fontSize)||60;x=pw*.05;y=ph*.05+fs*1.15+8}
+      el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)';
+    });
+  }
+  if(window.ResizeObserver)new ResizeObserver(layout).observe(stage);else window.addEventListener('resize',layout);
+  layout();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+
+  var target=0,p=0,t0=performance.now(),last=t0;
+  function onScroll(){var r=track.getBoundingClientRect(),max=r.height-H;target=max>0?clamp(-r.top/max):0}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  function cam(el,img,I,fw,fh,z,fx,fy){
+    var c=cover(I.w,I.h,fw,fh,z,fx,fy);
+    el.style.width=c.w+'px';el.style.height=c.h+'px';el.style.transform='translate3d('+c.x.toFixed(2)+'px,'+c.y.toFixed(2)+'px,0)';
+    img.style.width=c.w+'px';img.style.height=c.h+'px';return c;
+  }
+  function place(el,x,y,extra){el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)'+(extra||'')}
+
+  function frame(now){
+    var dt=Math.min(.05,(now-last)/1000);last=now;
+    p=still?target:p+(target-p)*damp(dt,.18);
+    var intro=still?1:clamp((now-t0)/1000/2.2);
+
+    var open=easeOut(span(intro,.02,.4)),aOut=easeIO(span(p,B.aOut[0],B.aOut[1]));
+    A.style.clipPath=open<1?'inset(0 0 '+((1-open)*100).toFixed(2)+'% 0)':'';
+    place(A,wide.x,wide.y-aOut*(wide.y+wide.h+40),' rotateX('+(aOut*32).toFixed(2)+'deg)');
+    A.style.visibility=aOut>=1?'hidden':'visible';
+    var zA=lerp(1.3,1.12,easeOut(span(intro,.05,.9)))-.12*easeIO(span(p,B.pullBack[0],B.pullBack[1]))+.06*span(p,B.pullBack[1],B.aOut[1]);
+    cam(aCam,aImg,WALK,wide.w,wide.h,zA,WALK.fx,WALK.fy);
+    var tk=easeOut(span(intro,.3,.7));titleT.style.opacity=tk;titleT.style.transform='translate3d(0,'+((1-tk)*.25).toFixed(3)+'em,0)';
+    var handK=easeOut(span(p,B.handIn[0],B.handIn[1]));
+    place(hand,-Math.min(insetW*.22,wide.x-8)-(1-handK)*(wide.x+insetW*1.2),wide.h*.5,' rotate('+((1-handK)*-10-2).toFixed(2)+'deg)');
+    hand.style.visibility=handK>0?'visible':'hidden';
+
+    var faceK=easeOut(span(p,B.faceIn[0],B.faceIn[1])),grow=easeIO(span(p,B.faceGrow[0],B.faceGrow[1])),bOut=easeIO(span(p,B.bOut[0],B.bOut[1]));
+    var iw=insetW*1.05,ih=iw*1.25;
+    var ix=wide.x+wide.w-iw+Math.min(iw*.22,W-wide.x-wide.w-8)+(1-faceK)*(W-wide.x-wide.w+iw*1.2),iy=wide.y+wide.h*.36;
+    var bx=lerp(ix,tall.x,grow),by=lerp(iy,tall.y,grow)-bOut*(tall.y+tall.h+40),bw=lerp(iw,tall.w,grow),bh=lerp(ih,tall.h,grow);
+    Bp.style.width=bw+'px';Bp.style.height=bh+'px';
+    place(Bp,bx,by,' rotate('+((1-grow)*3).toFixed(2)+'deg) rotateX('+(bOut*28).toFixed(2)+'deg)');
+    Bp.style.visibility=faceK>0&&bOut<1?'visible':'hidden';
+    var zB=lerp(2.1,1,grow)+.05*span(p,B.faceGrow[1],B.bOut[0]);
+    cam(bCam,bImg,FACE,bw,bh,zB,lerp(.62,FACE.fx,grow),lerp(.3,FACE.fy,grow));
+
+    var cIn=easeOut(span(p,B.cIn[0],B.cIn[1])),pushT=span(p,B.push[0],B.push[1]),push=pushT*pushT,aim=easeIO(pushT);
+    place(C,wide.x,wide.y+(1-cIn)*(H-wide.y+40),' rotateX('+((1-cIn)*-18).toFixed(2)+'deg)');
+    C.style.visibility=cIn>0?'visible':'hidden';
+    var cc=cam(cCam,cImg,STEPS,wide.w,wide.h,1+1.6*push,lerp(STEPS.fx,DISC.x,aim),lerp(STEPS.fy,DISC.y,aim));
+    var blur=span(pushT,.25,1)*9;cImg.style.filter=blur>.05?'blur('+blur.toFixed(2)+'px)':'';moon.style.filter=cImg.style.filter;
+    var rise=easeOut(span(p,B.moonRise[0],B.moonRise[1]));
+    moon.style.width=cc.w*MOON.s+'px';moon.style.height=cc.w*MOON.s+'px';
+    place(moon,cc.w*MOON.x,cc.h*MOON.y+(1-rise)*cc.h*.62);
+    var bootK=easeOut(span(p,B.bootIn[0],B.bootIn[1]));
+    place(boot,wide.w-insetW+Math.min(insetW*.22,W-wide.x-wide.w-8)+(1-bootK)*(W-wide.x-wide.w+insetW*1.3),wide.h*.44,' rotate('+((1-bootK)*10+2).toFixed(2)+'deg)');
+    boot.style.visibility=bootK>0?'visible':'hidden';
+
+    var flood=easeIO(span(p,B.flood[0],B.flood[1]));
+    if(cIn>=1&&p>=B.flood[0]){
+      var cx=wide.x+cc.x+DISC.x*cc.w,cy=wide.y+cc.y+DISC.y*cc.h,r0=DISC.r*cc.w;
+      var far=Math.max(Math.hypot(cx,cy),Math.hypot(W-cx,cy),Math.hypot(cx,H-cy),Math.hypot(W-cx,H-cy))+4;
+      var r=lerp(r0,far,flood);disc.style.width=r*2+'px';disc.style.height=r*2+'px';place(disc,cx-r,cy-r);disc.style.visibility='visible';
+      discX.style.opacity=String(1-span(flood,.05,.5));
+    }else disc.style.visibility='hidden';
+    var oi=easeOut(span(p,B.outro[0],B.outro[1]));
+    outroEl.style.opacity=oi;outroEl.style.transform='translate3d(0,'+((1-oi)*24).toFixed(1)+'px,0)';outroEl.style.visibility=oi>0?'visible':'hidden';
+    stage.style.setProperty('--ui',flood>=1?'#f6ecd6':'#0b0a09');
+    $('skip').style.opacity=flood>=1?'0':'1';$('skip').style.pointerEvents=flood>=1?'none':'auto';
+
+    capEls.forEach(function(el,i){
+      var sp=typed[i],a=B.cap[i][0],b=B.cap[i][1],t=span(p,a,b);
+      if(i===0)t=Math.max(t,span(intro,.55,1));
+      if(i===2||i===3)t=grow>=1?t:0;
+      var text=CAPS[i],n=Math.round(text.length*clamp(t));
+      if(sp.dataset.n!==String(n)){sp.dataset.n=String(n);sp.textContent=text.slice(0,n)}
+      var caret=sp.nextElementSibling;if(caret)caret.style.display=t>0&&t<1?'inline-block':'none';
+      el.style.visibility=t>0?'visible':'hidden';
+    });
+    var ch=p<B.aOut[1]?'I':p<B.cIn[0]?'II':'III',chL=$('chL');
+    if(chL.dataset.ch!==ch){chL.dataset.ch=ch;chL.textContent='الفصل '+ch+' / III'}
+    $('hint').style.opacity=String(.7*span(intro,.8,1)*(1-span(p,.01,.05)));
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  $('skip').addEventListener('click',function(){
+    var el=$('formsec');window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY,behavior:still?'auto':'smooth'});
+  });
+
+  /* ---------- survey ---------- */
+  var f=$('f'),more=$('more');
+  function val(id){return $(id).value.trim()}
+  function err(id,m){var e=document.querySelector('[data-for="'+id+'"]');if(e)e.textContent=m||'';var el=$(id);if(el&&el.classList)el.classList.toggle('bad',!!m)}
+  function ans(){var r=f.querySelector('input[name=ans]:checked');return r?r.value:''}
+  f.addEventListener('change',function(e){if(e.target.name==='ans'){more.hidden=ans()!=='نعم';err('ans','')}});
+  f.addEventListener('input',function(e){if(e.target.id&&e.target.classList.contains('bad'))err(e.target.id,'')});
+  function buildMsg(d){
+    var L=['السلام عليكم، استبيان المواعيد الصحية (7/18 – 7/28)','الطالبة: '+d.stu,'الصف: '+d.cls+' / الفصل: '+d.sec,'ولي الأمر: '+d.par,'الجوال: '+d.tel,'الإجابة: '+d.ans];
+    if(d.ans==='نعم'){L.push('النوع: '+d.typ,'التاريخ: '+d.dt);if(d.hos)L.push('المستشفى: '+d.hos);if(d.nt)L.push('ملاحظات: '+d.nt)}
+    return L.join('\n');
+  }
+  function submit(e){
+    e.preventDefault();
+    var ok=true,first=null;
+    function need(id,msg,bad){if(bad){err(id,msg);ok=false;if(!first)first=id}else err(id,'')}
+    need('stu','اكتبي اسم الطالبة',!val('stu'));need('cls','اختاري الصف',!val('cls'));need('sec','اكتبي الفصل',!val('sec'));need('par','اكتبي اسم ولي الأمر',!val('par'));
+    need('tel','اكتبي رقم جوال صحيح',!/^[+\d\s]{9,15}$/.test(val('tel')));
+    if(!ans()){err('ans','اختاري نعم أو لا');ok=false;if(!first)first='ay'}else err('ans','');
+    if(ans()==='نعم'){need('typ','اختاري نوع الموعد',!val('typ'));need('dt','اختاري التاريخ',!val('dt'))}
+    if(!ok){var t=$(first);if(t){t.scrollIntoView({behavior:'smooth',block:'center'});try{t.focus({preventScroll:true})}catch(_){}}return}
+    var d={stu:val('stu'),cls:val('cls'),sec:val('sec'),par:val('par'),tel:val('tel'),ans:ans(),typ:val('typ'),dt:val('dt'),hos:val('hos'),nt:val('nt')};
+    var m=buildMsg(d);
+    $('msgOut').textContent=m;$('waBtn').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(m);$('phoneTxt').textContent=LOCAL;$('callNote').hidden=d.ans!=='نعم';
+    f.hidden=true;$('stub').hidden=true;$('perf').hidden=true;$('doneBox').hidden=false;
+    $('ticket').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  f.addEventListener('submit',submit);
+  var AR='٠١٢٣٤٥٦٧٨٩',FA='۰۱۲۳۴۵۶۷۸۹';
+  $('tel').addEventListener('input',function(){
+    var v=this.value.replace(/[٠-٩]/g,function(c){return AR.indexOf(c)}).replace(/[۰-۹]/g,function(c){return FA.indexOf(c)});
+    if(v!==this.value)this.value=v;
+  });
+  $('copyBtn').addEventListener('click',function(){
+    var b=this,t=$('msgOut').textContent;
+    function done(s){b.textContent=s;setTimeout(function(){b.textContent='نسخ الرسالة'},1800)}
+    function fb(){var r=document.createRange();r.selectNodeContents($('msgOut'));var s=getSelection();s.removeAllRanges();s.addRange(r);done('تم تحديد الرسالة، انسخيها')}
+    try{navigator.clipboard.writeText(t).then(function(){done('تم النسخ')},fb)}catch(_){fb()}
+  });
+  $('again').addEventListener('click',function(){
+    f.reset();more.hidden=true;f.hidden=false;$('stub').hidden=false;$('perf').hidden=false;$('doneBox').hidden=true;
+    document.querySelectorAll('.err').forEach(function(e){e.textContent=''});document.querySelectorAll('.bad').forEach(function(e){e.classList.remove('bad')});
+    $('ticket').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $('pinOk').addEventListener('click',function(){
+    if($('pin').value===PIN){$('gate').hidden=true;$('tally').hidden=false;$('pinErr').textContent=''}else $('pinErr').textContent='الرمز غير صحيح';
+  });
+  $('paste').addEventListener('input',function(){
+    var re=/الطالبة:\s*(.+?)\s*\n[\s\S]*?الإجابة:\s*(نعم|لا)/g,m,rows=[],y=0,n=0;
+    while((m=re.exec(this.value))){rows.push([m[1],m[2]]);m[2]==='نعم'?y++:n++}
+    $('cT').textContent=rows.length;$('cY').textContent=y;$('cN').textContent=n;
+    var l=$('lst');l.innerHTML='';
+    rows.forEach(function(r){var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b');a.textContent=r[0];b.textContent=r[1];b.style.color=r[1]==='نعم'?'var(--red)':'var(--ok)';li.appendChild(a);li.appendChild(b);l.appendChild(li)});
+  });
+})();
+</script>
+
+</body></html>
